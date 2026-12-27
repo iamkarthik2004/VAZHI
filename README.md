@@ -12,7 +12,7 @@ Android · Smart Living & Everyday Innovation · LOOP IT UP 2026
 ![Karthik's UI design: ask in Scanner, follow the highlighted Program button, and reopen a saved routine](frontend/preview/quick-wash-flow.jpg)
 
 *Scanner → Quick Wash guidance → Saved routines*<br>
-[Karthik’s 26-second UI preview](frontend/preview/vazhi-ui-preview.mp4) · [Landscape layout](frontend/preview/landscape-ring-check.png)
+[Landscape layout](frontend/preview/landscape-ring-check.png)
 
 </div>
 
