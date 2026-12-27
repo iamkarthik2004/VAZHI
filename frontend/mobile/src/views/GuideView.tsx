@@ -52,6 +52,7 @@ export function GuideView({ state, cameraPreview, actions }: GuideViewProps) {
 
   const [draftTitle, setDraftTitle] = useState(state.review?.title ?? '');
   const [draftTip, setDraftTip] = useState(state.review?.tip ?? '');
+  const [focusedField, setFocusedField] = useState<'question' | 'goal' | 'title' | 'tip' | null>(null);
 
   useEffect(() => {
     if (state.phase === 'reviewSave' && state.review) {
@@ -380,7 +381,9 @@ export function GuideView({ state, cameraPreview, actions }: GuideViewProps) {
               multiline
               maxLength={240}
               editable={!state.busy}
-              style={styles.questionInput}
+              onFocus={() => setFocusedField('question')}
+              onBlur={() => setFocusedField((prev) => (prev === 'question' ? null : prev))}
+              style={[styles.questionInput, focusedField === 'question' && styles.inputFocused]}
               accessibilityLabel={t.questionLabel}
             />
             <View style={styles.scannerBottomRow}>
@@ -496,7 +499,10 @@ export function GuideView({ state, cameraPreview, actions }: GuideViewProps) {
               value={state.interpretedGoal ?? ''}
               onChangeText={(text) => actions.editGoal(text)}
               editable={!state.busy}
-              style={styles.textField}
+              returnKeyType="done"
+              onFocus={() => setFocusedField('goal')}
+              onBlur={() => setFocusedField((prev) => (prev === 'goal' ? null : prev))}
+              style={[styles.textField, focusedField === 'goal' && styles.inputFocused]}
               accessibilityLabel={t.goalInputLabel}
             />
             {!state.canAccept && (
@@ -651,8 +657,11 @@ export function GuideView({ state, cameraPreview, actions }: GuideViewProps) {
               placeholder={t.saveNamePlaceholder}
               placeholderTextColor="#94A3B8"
               maxLength={60}
+              returnKeyType="next"
               editable={!state.busy}
-              style={styles.textField}
+              onFocus={() => setFocusedField('title')}
+              onBlur={() => setFocusedField((prev) => (prev === 'title' ? null : prev))}
+              style={[styles.textField, focusedField === 'title' && styles.inputFocused]}
               accessibilityLabel={t.saveNameLabel}
             />
             {!titleValid && (
@@ -671,7 +680,9 @@ export function GuideView({ state, cameraPreview, actions }: GuideViewProps) {
               maxLength={160}
               multiline
               editable={!state.busy}
-              style={[styles.textField, styles.tipField]}
+              onFocus={() => setFocusedField('tip')}
+              onBlur={() => setFocusedField((prev) => (prev === 'tip' ? null : prev))}
+              style={[styles.textField, styles.tipField, focusedField === 'tip' && styles.inputFocused]}
               accessibilityLabel={t.saveTipLabel}
             />
 
@@ -1234,6 +1245,9 @@ const styles = StyleSheet.create({
   tipField: {
     minHeight: 74,
     textAlignVertical: 'top',
+  },
+  inputFocused: {
+    borderColor: '#34D399',
   },
   scannerBottomRow: {
     flexDirection: 'row',

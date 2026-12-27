@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -19,6 +19,9 @@ export function AccessView({ state, actions }: AccessViewProps) {
   const t = COPY[state.locale] ?? COPY.en;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+  const passwordInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const canSignIn =
     !state.busy && email.trim().length > 0 && password.length > 0;
@@ -79,27 +82,56 @@ export function AccessView({ state, actions }: AccessViewProps) {
           placeholderTextColor="#94A3B8"
           autoCapitalize="none"
           autoCorrect={false}
+          autoComplete="email"
           keyboardType="email-address"
+          returnKeyType="next"
+          onFocus={() => setFocusedField('email')}
+          onBlur={() => setFocusedField((prev) => (prev === 'email' ? null : prev))}
+          onSubmitEditing={() => passwordInputRef.current?.focus()}
           editable={!state.busy}
-          style={styles.textField}
+          style={[styles.textField, focusedField === 'email' && styles.textFieldFocused]}
           accessibilityLabel={t.emailLabel}
         />
       </View>
 
       <View style={styles.fieldGroup}>
         <Text style={styles.inputLabel}>{t.passwordLabel}</Text>
-        <TextInput
-          value={password}
-          onChangeText={setPassword}
-          placeholder={t.passwordPlaceholder}
-          placeholderTextColor="#94A3B8"
-          secureTextEntry
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={!state.busy}
-          style={styles.textField}
-          accessibilityLabel={t.passwordLabel}
-        />
+        <View style={[styles.passwordWrap, focusedField === 'password' && styles.textFieldFocused]}>
+          <TextInput
+            ref={passwordInputRef}
+            value={password}
+            onChangeText={setPassword}
+            placeholder={t.passwordPlaceholder}
+            placeholderTextColor="#94A3B8"
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="password"
+            returnKeyType="done"
+            onFocus={() => setFocusedField('password')}
+            onBlur={() => setFocusedField((prev) => (prev === 'password' ? null : prev))}
+            onSubmitEditing={handleSignIn}
+            editable={!state.busy}
+            style={styles.passwordInput}
+            accessibilityLabel={t.passwordLabel}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+            onPress={() => setShowPassword((prev) => !prev)}
+            style={styles.passwordToggle}
+          >
+            <Text style={styles.passwordToggleText}>
+              {showPassword
+                ? state.locale === 'ml-IN'
+                  ? 'മറയ്ക്കുക'
+                  : 'Hide'
+                : state.locale === 'ml-IN'
+                  ? 'കാണിക്കുക'
+                  : 'Show'}
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       <Pressable
@@ -489,6 +521,39 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 17,
+  },
+  textFieldFocused: {
+    borderColor: '#34D399',
+  },
+  passwordWrap: {
+    minHeight: 50,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#475569',
+    backgroundColor: '#0F172A',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 14,
+    paddingRight: 6,
+  },
+  passwordInput: {
+    flex: 1,
+    minHeight: 48,
+    color: '#F8FAFC',
+    fontSize: 17,
+    paddingVertical: 10,
+  },
+  passwordToggle: {
+    minHeight: 48,
+    minWidth: 48,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  passwordToggleText: {
+    color: '#34D399',
+    fontSize: 14,
+    fontWeight: '700',
   },
   routineCard: {
     backgroundColor: '#1E293B',
