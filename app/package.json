@@ -1,0 +1,35 @@
+{
+  "name": "vazhi",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "expo": "58.1.5",
+    "expo-auth-session": "~58.0.21",
+    "expo-camera": "~58.0.15",
+    "expo-crypto": "~58.0.9",
+    "expo-file-system": "~58.0.18",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
+    "expo-network": "~58.0.6",
+    "expo-secure-store": "~58.0.4",
+    "expo-sqlite": "~58.0.20",
+    "expo-web-browser": "~58.1.0",
+    "jpeg-js": "0.4.4",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0",
+    "react-native-url-polyfill": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
