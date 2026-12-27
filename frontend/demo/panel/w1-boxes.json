@@ -1,0 +1,170 @@
+{
+  "panel": "W1",
+  "profileId": "demo.washer.v1",
+  "imageSize": {
+    "width": 1200,
+    "height": 600
+  },
+  "coordinateSpace": "top-left pixel [x, y, width, height] on 1200x600 JPEG",
+  "files": {
+    "cotton": "demo/panel/w1-cotton.jpg",
+    "quickWash": "demo/panel/w1-quick-wash.jpg",
+    "covered": "demo/panel/w1-covered.jpg"
+  },
+  "pixelBoxes": {
+    "marks": {
+      "topLeft": [
+        40,
+        40,
+        44,
+        44
+      ],
+      "topRight": [
+        1116,
+        40,
+        44,
+        44
+      ],
+      "bottomLeft": [
+        40,
+        516,
+        44,
+        44
+      ],
+      "bottomRight": [
+        1116,
+        516,
+        44,
+        44
+      ]
+    },
+    "marksOrder": [
+      [
+        40,
+        40,
+        44,
+        44
+      ],
+      [
+        1116,
+        40,
+        44,
+        44
+      ],
+      [
+        40,
+        516,
+        44,
+        44
+      ],
+      [
+        1116,
+        516,
+        44,
+        44
+      ]
+    ],
+    "cotton": {
+      "lamp": [
+        224,
+        290,
+        48,
+        48
+      ],
+      "reference": [
+        296,
+        290,
+        48,
+        48
+      ]
+    },
+    "quickWash": {
+      "lamp": [
+        474,
+        290,
+        48,
+        48
+      ],
+      "reference": [
+        546,
+        290,
+        48,
+        48
+      ]
+    },
+    "programButton": [
+      800,
+      320,
+      220,
+      120
+    ]
+  },
+  "normalizedBoxes": {
+    "marks": [
+      [
+        0.033333,
+        0.066667,
+        0.036667,
+        0.073333
+      ],
+      [
+        0.93,
+        0.066667,
+        0.036667,
+        0.073333
+      ],
+      [
+        0.033333,
+        0.86,
+        0.036667,
+        0.073333
+      ],
+      [
+        0.93,
+        0.86,
+        0.036667,
+        0.073333
+      ]
+    ],
+    "cotton": {
+      "lamp": [
+        0.186667,
+        0.483333,
+        0.04,
+        0.08
+      ],
+      "reference": [
+        0.246667,
+        0.483333,
+        0.04,
+        0.08
+      ]
+    },
+    "quickWash": {
+      "lamp": [
+        0.395,
+        0.483333,
+        0.04,
+        0.08
+      ],
+      "reference": [
+        0.455,
+        0.483333,
+        0.04,
+        0.08
+      ]
+    },
+    "programButton": [
+      0.666667,
+      0.533333,
+      0.183333,
+      0.2
+    ]
+  },
+  "recommendedReaderParams": {
+    "channel": 1,
+    "offMax": 15,
+    "onMin": 55,
+    "markContrastMin": 45
+  }
+}
