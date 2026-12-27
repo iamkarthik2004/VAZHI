@@ -1,85 +1,25 @@
-<div align="center">
-
 # VAZHI
 
-**Which button do I press?**<br>
-Visual guidance in Malayalam for a familiar household task.
+VAZHI is an Android app that helps people figure out **which control to use next** on an unfamiliar household appliance. It combines a question in Malayalam or English with a photo of the control panel, then adapts its guidance to the setting visible in the photo.
 
-Android · Smart Living & Everyday Innovation · LOOP IT UP 2026
+The goal is to make everyday tasks easier to repeat independently. Someone who usually calls a family member for help can save a routine in their own words and refer to it later, even without an internet connection.
 
-[Demo steps](#demo) · [Run locally](#build-and-run) · [App source](app/) · [Credits](#stack-and-credits)
+## How it works
 
-![Karthik's UI design: ask in Scanner, follow the highlighted Program button, and reopen a saved routine](frontend/preview/quick-wash-flow.jpg)
+**Understand the question.** The user types a question and reviews a single photo from the camera or gallery. With their approval, VAZHI sends the photo and question for online AI interpretation. The user reviews the proposed goal before continuing.
 
-*Scanner → Quick Wash guidance → Saved routines*<br>
-[Landscape layout](frontend/preview/landscape-ring-check.png)
+**Guide the next action.** The phone checks the panel indicators locally. If a setting needs to change, VAZHI highlights the relevant control. If the requested setting is already visible, it skips the unnecessary step. If the indicators are unclear, it asks for a clearer photo.
 
-</div>
+**Save and reuse a routine.** After a fresh photo shows the requested change, the user can confirm the selection, name the routine and add a personal tip. Saved routines and local panel checks work offline on the same phone while the same account remains signed in. New AI questions require an internet connection.
 
-The preview uses sample screen states. Available models depend on the signed-in account.
+## Current capabilities
 
-## The problem
+The current version supports **selecting Quick Wash on a simulated W1 washing machine**. It distinguishes Cotton from Quick Wash, highlights the Program button when needed and pauses when the indicator lights are obscured. It reads the visible selection; it cannot operate the washer or confirm that a cycle has started.
 
-When someone at home asks “Which button do I press?”, the answer depends on what the panel shows. A printed list of steps can tell them to change a program that is already selected.
+## Where VAZHI could go next
 
-## How VAZHI helps
+The same approach could help someone find the volume control on a remote, adjust a fan or choose a setting on a real washing machine. Each device would need reliable control identification and testing. Voice input, sharing routines across family accounts and temporary access for guests are future capabilities.
 
-VAZHI demonstrates one task on the team's **simulated W1 washing machine**: selecting Quick Wash. The user asks a typed question and approves one still image for online interpretation. After the user reviews the goal, the phone reads indicator pixels locally. The user can save the routine with a personal tip and reopen it offline.
+## Technology and credits
 
-## What we observed on Android
-
-| Gallery image | Scanner response |
-| --- | --- |
-| [Cotton](frontend/demo/panel/w1-cotton.jpg) | Highlights **Program** and keeps confirmation disabled. |
-| [Covered indicators](frontend/demo/panel/w1-covered.jpg) | Clears the highlight and requests a clearer image. |
-| [Quick Wash](frontend/demo/panel/w1-quick-wash.jpg) | Enables **Confirm** without asking for another press. |
-
-On an Android 13 RMX3780, the saved title and tip returned after a force-stop and cold launch in airplane mode with Wi-Fi off. The three gallery rechecks also worked offline. This test used a previously saved routine on the same phone and account.
-
-## Build and run
-
-Use Node.js 24, npm, JDK 17, Android SDK 37 and a USB-connected Android phone with debugging enabled. Set `ANDROID_HOME` to the SDK directory. The sign-in callback uses a native Android module, so use a native build.
-
-```sh
-git clone https://github.com/iamkarthik2004/VAZHI.git
-cd VAZHI/app
-npm ci
-```
-
-Create `.env` in the `app/` directory with your own Supabase project's public settings:
-
-```dotenv
-EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
-```
-
-Enable email/password authentication in Supabase and create a confirmed user. Use a publishable key beginning with `sb_publishable_`. Never put a service-role key, password or OpenAI secret in the app. Leave Family sharing disabled.
-
-From `app/`:
-
-```sh
-npm run typecheck
-npx expo run:android
-```
-
-For a standalone build that can restart without the development server, use `npx expo run:android --variant release`.
-
-## Demo
-
-1. Copy the three [W1 JPEGs](frontend/demo/panel/) to the phone's gallery. Open **Routines** (സേവ് ചെയ്തവ), sign in and choose **New Scan**.
-2. While online, connect your own eligible ChatGPT account and choose an image-capable model. Open Gallery, select **Cotton** and type “ക്വിക്ക് വാഷ് എങ്ങനെ തിരഞ്ഞെടുക്കാം?” (How do I select Quick Wash?).
-3. Tap **Ask**, review the image and approve sending it with the question. Accept the Quick Wash goal if correct.
-4. Check the **Program** highlight. Use **Recheck** with the covered image, then with Quick Wash. Confirm the visible selection and save a title and tip. Starting on Quick Wash skips the change needed to teach a new routine.
-5. On the standalone build, force-stop VAZHI, enable airplane mode, turn off Wi-Fi and reopen **Routines**. Open the saved guide. Keep the same account signed in; signing out clears its local routines.
-
-## Limits
-
-The interface defaults to Malayalam. New questions require network access and account eligibility. A fresh install has no routines. The phone checks a visible setting; it cannot start a wash or verify a completed cycle. The demo covers the W1 gallery images only. Real appliances, remotes, voice, cross-account sharing and Guest Mode are outside this demo.
-
-## Stack and credits
-
-- **[Karthik](https://github.com/iamkarthik2004):** Scanner and Routines design, bilingual copy, UI previews, simulated W1 artwork and [panel geometry](frontend/demo/panel/w1-boxes.json).
-- **[Arjun](https://github.com/Arjuntn2005):** Android integration, indicator reader, account and AI connections, local routines and device testing.
-- **App:** [Expo](https://expo.dev/), [React Native](https://reactnative.dev/), React, TypeScript and Kotlin. Expo modules provide camera and gallery access, image processing, SQLite storage, secure storage and browser authentication.
-- **Libraries:** [Supabase Auth](https://supabase.com/docs/guides/auth), `@supabase/supabase-js`, `jpeg-js`, `react-native-svg` and `react-native-url-polyfill`. See [package.json](app/package.json) for versions.
-- **AI:** Sign in with ChatGPT and the [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) support online interpretation. OpenAI assistance through OpenCode helped with implementation, tests and documentation.
+VAZHI uses React Native, Expo, TypeScript and Kotlin, with Supabase Auth for sign-in and SQLite for local routines. It uses `jpeg-js` for image decoding, `react-native-svg` for interface icons and `react-native-url-polyfill` for URL support. [Sign in with ChatGPT](https://developers.openai.com/siwc) and the [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) support online interpretation. OpenAI assistance through OpenCode helped with development, testing and documentation.
