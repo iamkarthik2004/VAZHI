@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "VAZHI",
+    "slug": "vazhi",
+    "version": "0.1.0",
+    "android": {
+      "package": "com.vazhi.app",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-web-browser"
+    ]
+  }
+}
